@@ -1,0 +1,9 @@
+{
+  "id": "paseo-icode",
+  "name": "iCode",
+  "description": "Connect the local iCode ACP coding agent to Paseo as a provider",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.22.0"
+  }
+}
