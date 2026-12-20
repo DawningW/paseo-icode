@@ -12,6 +12,7 @@ import type {
   ProviderRegistration,
 } from "@getpaseo/plugin/server/provider";
 import { z } from "zod";
+import { wrapIcodeConnection } from "./sessions";
 
 const MODE_META: Record<
   string,
@@ -224,5 +225,8 @@ export function createIcodeProvider(): ProviderRegistration {
   return {
     ...base,
     installation,
+    connect(request) {
+      return base.connect(request).then((connection) => wrapIcodeConnection(connection, request.launch));
+    },
   };
 }
